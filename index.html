@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsLearn - Interactive Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style media="not all">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-item a:hover {
+            background: #ff6b6b;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            height: fit-content;
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .points-box { background: linear-gradient(45deg, #FFD700, #FFA500); }
+        .streak-box { background: linear-gradient(45deg, #4CAF50, #8BC34A); }
+        .rank-box { background: linear-gradient(45deg, #9C27B0, #E91E63); }
+        .level-box { background: linear-gradient(45deg, #2196F3, #03DAC6); }
+
+        .points-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: #f0f0f0;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .option:hover:not(.disabled) {
+            background: #e0e0e0;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .option.correct {
+            background: #4CAF50 !important;
+            color: white;
+        }
+
+        .option.incorrect {
+            background: #f44336 !important;
+            color: white;
+        }
+
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .success {
+            color: #28a745;
+            background: #d4edda;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">KidsLearn</a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" onclick="showPage('home')">Home</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('login')">Login</a></li>
+                <li class="nav-item"><a href="#" onclick="showPage('register')">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>🎒 Welcome to KidsLearn!</h1>
+                <p>Interactive learning platform for children ages 5-12</p>
+                <button class="btn" onclick="showPage('register')">Start Learning Today!</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🎮 Educational Games</h3>
+                    <p>Fun word, number, and memory games!</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🏆 Points & Rankings</h3>
+                    <p>Earn points and compete with friends!</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📈 Progress Tracking</h3>
+                    <p>Parents can monitor progress!</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🧠 Personalized Learning</h3>
+                    <p>Adaptive content for each child!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <div class="auth-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Register New Account</h2>
+                <form id="registerForm" onsubmit="return registerUser(event);">
+                    <div class="form-group">
+                        <label for="userType">Account Type: *</label>
+                        <select id="userType" name="userType" onchange="toggleRegistrationFields()">
+                            <option value="">-- Select Account Type --</option>
+                            <option value="child">Child (5-12 years)</option>
+                            <option value="parent">Parent/Guardian</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                        <div class="error" id="userTypeError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regFirstName">First Name: *</label>
+                        <input type="text" id="regFirstName" name="firstName" placeholder="Enter first name">
+                        <div class="error" id="firstNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regLastName">Last Name: *</label>
+                        <input type="text" id="regLastName" name="lastName" placeholder="Enter last name">
+                        <div class="error" id="lastNameError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address: *</label>
+                        <input type="email" id="regEmail" name="email" placeholder="Enter email address">
+                        <div class="error" id="emailError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password: * (minimum 6 characters)</label>
+                        <input type="password" id="regPassword" name="password" placeholder="Enter password">
+                        <div class="error" id="passwordError"></div>
+                    </div>
+
+                    <div class="form-group" id="childFields" style="display: none;">
+                        <label for="childAge">Child's Age: * (5-12 years)</label>
+                        <input type="number" id="childAge" name="age" min="5" max="12" placeholder="Age between 5-12">
+                        <div class="error" id="ageError"></div>
+                        
+                        <label for="parentEmail" style="margin-top: 1rem; display: block;">Parent's Email: *</label>
+                        <input type="email" id="parentEmail" name="parentEmail" placeholder="Parent's email address">
+                        <div class="error" id="parentEmailError"></div>
+                    </div>
+
+                    <div class="form-group" id="adminFields" style="display: none;">
+                        <label for="adminCode">Admin Verification Code: *</label>
+                        <input type="password" id="adminCode" name="adminCode" placeholder="Enter admin code: ADMIN2025">
+                        <small style="color: #666;">Use: ADMIN2025</small>
+                        <div class="error" id="adminCodeError"></div>
+                    </div>
+
+                    <button type="submit" class="btn" style="margin-top: 1rem;">Create Account</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? <a href="#" onclick="showPage('login')" style="color: #ff6b6b;">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="auth-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Login to KidsLearn</h2>
+                <form id="loginForm" onsubmit="return loginUser(event);">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address:</label>
+                        <input type="email" id="loginEmail" name="email" required placeholder="Enter your email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+                    </div>
+
+                    <button type="submit" class="btn">Login to Account</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="showPage('register')" style="color: #ff6b6b;">Register here</a>
+                </p>
+                
+                <div style="margin-top: 2rem; padding: 1rem; background: #e8f4f8; border-radius: 10px;">
+                    <strong>Demo Accounts:</strong><br>
+                    • Child: child@demo.com / demo123<br>
+                    • Parent: parent@demo.com / parent123<br>
+                    • Admin: admin@demo.com / admin123<br>
+                    <div style="margin-top: 1rem;">
+                        <button onclick="quickLogin('child')" style="padding: 0.5rem; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">Child Demo</button>
+                        <button onclick="quickLogin('parent')" style="padding: 0.5rem; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer; margin-right: 0.5rem;">Parent Demo</button>
+                        <button onclick="quickLogin('admin')" style="padding: 0.5rem; background: #FF9800; color: white; border: none; border-radius: 5px; cursor: pointer;">Admin Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Child Dashboard -->
+        <div id="dashboard" class="page">
+            <div class="dashboard">
+                <div class="sidebar">
+                    <h3>Welcome back, <span id="userName">Student</span>!</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 45%;"></div>
+                    </div>
+                    <p>Learning Progress: 45%</p>
+                    
+                    <h4 style="margin-top: 2rem;">Quick Stats</h4>
+                    <ul style="margin-top: 1rem;">
+                        <li>Games Played: <span id="gamesPlayed">0</span></li>
+                        <li>Total Points: <span id="totalPoints">0</span></li>
+                    </ul>
+                </div>
+
+                <div class="main-content">
+                    <h2>Your Learning Dashboard</h2>
+                    <p>Continue your learning journey!</p>
+                    
+                    <div class="games-grid">
+                        <div class="game-card" onclick="showPage('games')">
+                            <h3>Play Games</h3>
+                            <p>Educational games</p>
+                        </div>
+                        <div class="game-card" onclick="showPage('quiz')">
+                            <h3>Take Quiz</h3>
+                            <p>Test your knowledge</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 0.75rem; color: #ff6b6b;">Leaderboard</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Name</th>
+                                    <th>Points</th>
+                                    <th>Level</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Page -->
+        <div id="games" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">🎲 Educational Games</h2>
+            
+            <div class="points-header">
+                <div class="stats-grid">
+                    <div class="stat-box points-box">
+                        <div style="font-size: 1.8rem;" id="displayPoints">0</div>
+                        <div>Total Points</div>
+                    </div>
+                    <div class="stat-box streak-box">
+                        <div style="font-size: 1.8rem;" id="displayStreak">0</div>
+                        <div>Win Streak</div>
+                    </div>
+                    <div class="stat-box rank-box">
+                        <div style="font-size: 1.8rem;" id="displayRank">#-</div>
+                        <div>Your Rank</div>
+                    </div>
+                    <div class="stat-box level-box">
+                        <div style="font-size: 1.8rem;" id="displayLevel">1</div>
+                        <div>Level</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="games-grid">
+                <div class="game-card" onclick="openGame('math')">
+                    <div class="badge">🧮 Math</div>
+                    <h3>Math Adventure</h3>
+                    <p>Solve math problems!</p>
+                    <small>+15 points per problem</small>
+                </div>
+                <div class="game-card" onclick="openGame('word')">
+                    <div class="badge">🔤 Words</div>
+                    <h3>Word Challenge</h3>
+                    <p>Spell words correctly!</p>
+                    <small>+10 points per word</small>
+                </div>
+                <div class="game-card" onclick="openGame('memory')">
+                    <div class="badge">🧩 Memory</div>
+                    <h3>Memory Match</h3>
+                    <p>Find the pairs!</p>
+                    <small>+5 points per match</small>
+                </div>
+            </div>
+
+            <!-- Game Panels -->
+            <div id="mathGame" class="game-panel" style="display: none; margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: #ff6b6b;">Math Adventure</h3>
+                    <button class="btn" style="max-width: 160px;" onclick="closeGame()">Back to Games</button>
+                </div>
+                <div class="quiz-container">
+                    <div id="mathQuestion" class="question"></div>
+                    <div class="form-group" style="max-width: 360px; margin: 0 auto;">
+                        <input type="number" id="mathAnswer" placeholder="Your answer">
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; justify-content: center;">
+                        <button class="btn" style="max-width: 200px;" onclick="submitMathAnswer()">Submit</button>
+                        <button class="btn" style="max-width: 200px;" onclick="nextMathQuestion()">Next</button>
+                    </div>
+                    <div id="mathFeedback" style="text-align: center; margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <div id="wordGame" class="game-panel" style="display: none; margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: #ff6b6b;">Word Challenge</h3>
+                    <button class="btn" style="max-width: 160px;" onclick="closeGame()">Back to Games</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="question">Unscramble the word:</div>
+                    <div id="scrambledWord" style="text-align: center; font-size: 1.6rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 1rem;"></div>
+                    <div class="form-group" style="max-width: 360px; margin: 0 auto;">
+                        <input type="text" id="wordInput" placeholder="Type the word">
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; justify-content: center;">
+                        <button class="btn" style="max-width: 200px;" onclick="checkWordAnswer()">Check</button>
+                        <button class="btn" style="max-width: 200px;" onclick="startWordGame()">New Word</button>
+                    </div>
+                    <div id="wordFeedback" style="text-align: center; margin-top: 1rem;"></div>
+                </div>
+            </div>
+
+            <div id="memoryGame" class="game-panel" style="display: none; margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: #ff6b6b;">Memory Match</h3>
+                    <button class="btn" style="max-width: 160px;" onclick="closeGame()">Back to Games</button>
+                </div>
+                <div class="quiz-container">
+                    <div class="memory-grid" id="memoryGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; max-width: 520px; margin: 0 auto;"></div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <button class="btn" style="max-width: 220px;" onclick="startMemoryGame()">Restart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quiz" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Learning Quiz</h2>
+            
+            <div class="quiz-container">
+                <div id="quizStart">
+                    <h3>Choose a Quiz Topic:</h3>
+                    <div class="games-grid" style="margin-top: 2rem;">
+                        <div class="game-card" onclick="startQuiz('math')">
+                            <h4>Math Quiz</h4>
+                            <p>Test your math skills</p>
+                        </div>
+                        <div class="game-card" onclick="startQuiz('science')">
+                            <h4>Science Quiz</h4>
+                            <p>Fun science questions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quizArea" style="display: none;">
+                    <div class="question" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none; max-width: 200px; margin: 0 auto;">Next Question</button>
+                    <div id="quizResult" style="margin-top: 2rem;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Dashboard -->
+        <div id="parentDashboard" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Parent Dashboard</h2>
+            
+            <div class="dashboard">
+                <div class="sidebar">
+                    <h3>Child Management</h3>
+                    <p style="margin: 1rem 0;">Monitor your children's progress</p>
+                    
+                    <!-- FIX 3: Add Child button goes to dedicated page -->
+                    <button class="btn" onclick="showPage('addChild')" style="margin-top: 1rem;">Add New Child</button>
+                </div>
+
+                <div class="main-content">
+                    <h3>Children's Progress</h3>
+                    <div id="childrenList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIX 3: Dedicated Add Child Page -->
+        <div id="addChild" class="page">
+            <div class="auth-container">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Add New Child</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem;">Create a child account linked to your parent account</p>
+                
+                <form id="addChildForm" onsubmit="return addChildAccount(event);">
+                    <div class="form-group">
+                        <label for="childFirstName">Child's First Name: *</label>
+                        <input type="text" id="childFirstName" name="firstName" placeholder="Enter child's first name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childLastName">Child's Last Name: *</label>
+                        <input type="text" id="childLastName" name="lastName" placeholder="Enter child's last name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childEmailNew">Child's Email: *</label>
+                        <input type="email" id="childEmailNew" name="email" placeholder="Enter child's email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childPasswordNew">Password: *</label>
+                        <input type="password" id="childPasswordNew" name="password" placeholder="Create password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="childAgeNew">Child's Age: *</label>
+                        <input type="number" id="childAgeNew" name="age" min="5" max="12" placeholder="Age (5-12)" required>
+                    </div>
+
+                    <button type="submit" class="btn">Create Child Account</button>
+                </form>
+
+                <p style="text-align: center; margin-top: 1rem;">
+                    <a href="#" onclick="showPage('parentDashboard')" style="color: #ff6b6b;">Back to Parent Dashboard</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: #ff6b6b;">Admin Panel</h2>
+            
+            <div class="admin-panel">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" onclick="showAdminTab('users')">Users</button>
+                    <!-- FIX 2: Login Sessions Tab -->
+                    <button class="tab-btn" onclick="showAdminTab('sessions')">Login Sessions</button>
+                    <button class="tab-btn" onclick="showAdminTab('reports')">Reports</button>
+                    <button class="tab-btn" onclick="showAdminTab('games')">Games</button>
+                    <button class="tab-btn" onclick="showAdminTab('moderation')">Moderation</button>
+                </div>
+
+                <div id="adminUsers" class="admin-content">
+                    <h3>User Management</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Type</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- FIX 2: Login Sessions Display -->
+                <div id="adminSessions" class="admin-content" style="display: none;">
+                    <h3>Login Sessions Monitoring</h3>
+                    <p style="margin-bottom: 1rem;">Track all user logins across devices</p>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Device</th>
+                                <th>Browser</th>
+                                <th>Login Time</th>
+                                <th>IP Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessionsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="adminReports" class="admin-content" style="display: none;">
+                    <h3>System Reports</h3>
+                    <p>Total Users: <span id="totalUsersCount">0</span></p>
+                    <p>Active Sessions: <span id="activeSessionsCount">0</span></p>
+                </div>
+
+                <div id="adminGames" class="admin-content" style="display: none;">
+                    <h3>Games Manager</h3>
+                    <form id="addGameForm" onsubmit="return addAdminGame(event);" style="margin-top: 1rem;">
+                        <div class="form-group">
+                            <label for="gameName">Game Name *</label>
+                            <input type="text" id="gameName" placeholder="Enter game name">
+                        </div>
+                        <div class="form-group">
+                            <label for="gameType">Game Type *</label>
+                            <select id="gameType">
+                                <option value="math">Math Adventure</option>
+                                <option value="word">Word Challenge</option>
+                                <option value="memory">Memory Match</option>
+                                <option value="link">External Link</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gamePoints">Points Awarded *</label>
+                            <input type="number" id="gamePoints" min="0" value="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="gameLink">External Link (for type: External Link)</label>
+                            <input type="url" id="gameLink" placeholder="https://example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="gameDesc">Description (optional)</label>
+                            <input type="text" id="gameDesc" placeholder="Short description">
+                        </div>
+                        <button class="btn" type="submit">Add Game</button>
+                    </form>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Points</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminGamesTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div id="adminModeration" class="admin-content" style="display: none;">
+                    <h3>Moderation</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+                        <div class="auth-container" style="margin: 0;">
+                            <h4 style="color:#ff6b6b; margin-bottom:0.75rem;">Ban Email</h4>
+                            <form onsubmit="return banEmail(event);">
+                                <div class="form-group">
+                                    <label for="banEmailInput">Email *</label>
+                                    <input type="email" id="banEmailInput" placeholder="user@example.com">
+                                </div>
+                                <button class="btn" type="submit">Ban</button>
+                            </form>
+                        </div>
+                        <div class="auth-container" style="margin: 0;">
+                            <h4 style="color:#ff6b6b; margin-bottom:0.75rem;">Delete User</h4>
+                            <form onsubmit="return adminDeleteUser(event);">
+                                <div class="form-group">
+                                    <label for="deleteUserEmail">User Email *</label>
+                                    <input type="email" id="deleteUserEmail" placeholder="user@example.com">
+                                </div>
+                                <button class="btn" type="submit">Delete User</button>
+                            </form>
+                        </div>
+                        <div class="auth-container" style="margin: 0;">
+                            <h4 style="color:#ff6b6b; margin-bottom:0.75rem;">End Sessions</h4>
+                            <form onsubmit="return endSessionsByEmail(event);">
+                                <div class="form-group">
+                                    <label for="endSessionsEmail">User Email *</label>
+                                    <input type="email" id="endSessionsEmail" placeholder="user@example.com">
+                                </div>
+                                <button class="btn" type="submit">End Sessions</button>
+                            </form>
+                        </div>
+                    </div>
+                    <h4 style="margin-top:1rem;">Banned Emails</h4>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bannedEmailsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script type="text/plain" data-disabled="true">
+        // Database with session tracking
+        let database = {
+            users: [],
+            loginSessions: []  // FIX 2: Track login sessions
+        };
+        
+        // Current user and game state
+        let currentUser = null;
+        let gameState = {
+            answeredQuestions: new Set()  // FIX 1: Track answered questions
+        };
+        
+        // Quiz variables
+        let currentQuiz = null;
+        let currentQuestionIndex = 0;
+        let quizScore = 0;
+
+        // Initialize demo data
+        function initializeDemoData() {
+            database.users = [
+                {
+                    id: 1,
+                    firstName: "Demo",
+                    lastName: "Child",
+                    email: "child@demo.com",
+                    password: "demo123",
+                    type: "child",
+                    age: 8,
+                    parentEmail: "parent@demo.com",
+                    totalPoints: 275,
+                    gamesPlayed: 15,
+                    level: 3,
+                    streak: 5
+                },
+                {
+                    id: 2,
+                    firstName: "Demo",
+                    lastName: "Parent",
+                    email: "parent@demo.com",
+                    password: "parent123",
+                    type: "parent",
+                    children: []
+                },
+                {
+                    id: 3,
+                    firstName: "Admin",
+                    lastName: "User",
+                    email: "admin@demo.com",
+                    password: "admin123",
+                    type: "admin"
+                }
+            ];
+            
+            // Load from localStorage if available
+            const saved = localStorage.getItem('kidslearn_data');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.users) database.users = parsed.users;
+                    if (parsed.loginSessions) database.loginSessions = parsed.loginSessions;
+                } catch(e) {
+                    console.log('Error loading saved data');
+                }
+            }
+            
+            saveToLocalStorage();
+            console.log('Demo data initialized');
+        }
+
+        // Save to localStorage
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('kidslearn_data', JSON.stringify(database));
+            } catch(e) {
+                console.log('Error saving data');
+            }
+        }
+
+        // FIX 2: Get device information for session tracking
+        function getDeviceInfo() {
+            const ua = navigator.userAgent;
+            let deviceType = 'Desktop';
+            let browser = 'Unknown';
+            
+            if (/Mobile|Android|iPhone|iPad/.test(ua)) {
+                deviceType = /Tablet|iPad/.test(ua) ? 'Tablet' : 'Mobile';
+            }
+            
+            if (/Chrome/.test(ua) && !/Edge/.test(ua)) browser = 'Chrome';
+            else if (/Firefox/.test(ua)) browser = 'Firefox';
+            else if (/Safari/.test(ua) && !/Chrome/.test(ua)) browser = 'Safari';
+            else if (/Edge/.test(ua)) browser = 'Edge';
+            
+            return {
+                type: deviceType,
+                browser: browser,
+                userAgent: ua.substring(0, 50) + '...'
+            };
+        }
+
+        // FIX 2: Create login session
+        function createLoginSession(user) {
+            const deviceInfo = getDeviceInfo();
+            const session = {
+                userId: user.id,
+                userName: user.firstName + ' ' + user.lastName,
+                userEmail: user.email,
+                deviceType: deviceInfo.type,
+                browser: deviceInfo.browser,
+                loginTime: new Date().toISOString(),
+                ipAddress: '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255)
+            };
+            
+            if (!database.loginSessions) database.loginSessions = [];
+            database.loginSessions.push(session);
+            
+            // Keep only last 50 sessions
+            if (database.loginSessions.length > 50) {
+                database.loginSessions = database.loginSessions.slice(-50);
+            }
+            
+            saveToLocalStorage();
+            return session;
+        }
+
+        // Show page function
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Load specific page content
+            if (pageId === 'parentDashboard' && currentUser) {
+                loadChildrenList();
+            } else if (pageId === 'adminPanel' && currentUser) {
+                loadUserTable();
+                loadSessionsTable();
+            } else if (pageId === 'dashboard' && currentUser) {
+                document.getElementById('userName').textContent = currentUser.firstName;
+                document.getElementById('gamesPlayed').textContent = currentUser.gamesPlayed || 0;
+                document.getElementById('totalPoints').textContent = currentUser.totalPoints || 0;
+            } else if (pageId === 'games' && currentUser) {
+                updatePointsDisplay();
+            }
+            
+            updateNavigation();
+        }
+
+        // Update navigation based on user type
+        function updateNavigation() {
+            const navMenu = document.getElementById('navMenu');
+            if (!navMenu) return;
+            
+            if (currentUser) {
+                let navHTML = '<li class="nav-item"><a href="#" onclick="showPage(\'home\')">Home</a></li>';
+                
+                if (currentUser.type === 'child') {
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'dashboard\')">Dashboard</a></li>';
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'games\')">Games</a></li>';
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'quiz\')">Quiz</a></li>';
+                } else if (currentUser.type === 'parent') {
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'parentDashboard\')">Parent Dashboard</a></li>';
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'addChild\')">Add Child</a></li>';
+                } else if (currentUser.type === 'admin') {
+                    navHTML += '<li class="nav-item"><a href="#" onclick="showPage(\'adminPanel\')">Admin Panel</a></li>';
+                }
+                
+                navHTML += '<li class="nav-item"><a href="#" onclick="logout()">Logout (' + currentUser.firstName + ')</a></li>';
+                navMenu.innerHTML = navHTML;
+            } else {
+                navMenu.innerHTML = 
+                    '<li class="nav-item"><a href="#" onclick="showPage(\'home\')">Home</a></li>' +
+                    '<li class="nav-item"><a href="#" onclick="showPage(\'login\')">Login</a></li>' +
+                    '<li class="nav-item"><a href="#" onclick="showPage(\'register\')">Register</a></li>';
+            }
+        }
+
+        // Update points display
+        function updatePointsDisplay() {
+            if (!currentUser) return;
+            
+            document.getElementById('displayPoints').textContent = currentUser.totalPoints || 0;
+            document.getElementById('displayStreak').textContent = currentUser.streak || 0;
+            document.getElementById('displayLevel').textContent = currentUser.level || 1;
+            document.getElementById('displayRank').textContent = '#' + (currentUser.id || '-');
+        }
+
+        // Toggle registration fields
+        function toggleRegistrationFields() {
+            const userType = document.getElementById('userType').value;
+            const childFields = document.getElementById('childFields');
+            const adminFields = document.getElementById('adminFields');
+            
+            if (childFields) childFields.style.display = 'none';
+            if (adminFields) adminFields.style.display = 'none';
+            
+            if (userType === 'child' && childFields) {
+                childFields.style.display = 'block';
+            } else if (userType === 'admin' && adminFields) {
+                adminFields.style.display = 'block';
+            }
+        }
+
+        // Register user
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const userData = Object.fromEntries(formData);
+            
+            // Clear errors
+            document.querySelectorAll('.error').forEach(error => error.textContent = '');
+            
+            // Validation
+            let hasErrors = false;
+            
+            if (!userData.userType) {
+                document.getElementById('userTypeError').textContent = 'Please select account type';
+                hasErrors = true;
+            }
+            
+            if (!userData.firstName || !userData.firstName.trim()) {
+                document.getElementById('firstNameError').textContent = 'First name required';
+                hasErrors = true;
+            }
+            
+            if (!userData.lastName || !userData.lastName.trim()) {
+                document.getElementById('lastNameError').textContent = 'Last name required';
+                hasErrors = true;
+            }
+            
+            if (!userData.email || !userData.email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Valid email required';
+                hasErrors = true;
+            }
+            
+            if (!userData.password || userData.password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be 6+ characters';
+                hasErrors = true;
+            }
+            
+            // Check duplicate email
+            if (database.users.some(u => u.email === userData.email)) {
+                document.getElementById('emailError').textContent = 'Email already exists';
+                hasErrors = true;
+            }
+            
+            // Type-specific validation
+            if (userData.userType === 'child') {
+                if (!userData.age || userData.age < 5 || userData.age > 12) {
+                    document.getElementById('ageError').textContent = 'Age must be 5-12';
+                    hasErrors = true;
+                }
+                if (!userData.parentEmail || !userData.parentEmail.includes('@')) {
+                    document.getElementById('parentEmailError').textContent = 'Valid parent email required';
+                    hasErrors = true;
+                }
+            }
+            
+            if (userData.userType === 'admin' && userData.adminCode !== 'ADMIN2025') {
+                document.getElementById('adminCodeError').textContent = 'Invalid admin code';
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return false;
+            
+            // Create user
+            const newUser = {
+                id: database.users.length + 1,
+                firstName: userData.firstName.trim(),
+                lastName: userData.lastName.trim(),
+                email: userData.email.toLowerCase().trim(),
+                password: userData.password,
+                type: userData.userType,
+                totalPoints: 0,
+                gamesPlayed: 0,
+                level: 1,
+                streak: 0
+            };
+            
+            if (userData.userType === 'child') {
+                newUser.age = parseInt(userData.age);
+                newUser.parentEmail = userData.parentEmail.toLowerCase().trim();
+            } else if (userData.userType === 'parent') {
+                newUser.children = [];
+            }
+            
+            database.users.push(newUser);
+            saveToLocalStorage();
+            
+            alert('Registration successful! You can now login.');
+            event.target.reset();
+            showPage('login');
+            
+            return false;
+        }
+
+        // Login user
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+            
+            const user = database.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                
+                // FIX 2: Create and store login session
+                const session = createLoginSession(user);
+                console.log('Login session created:', session);
+                
+                alert('Welcome back, ' + user.firstName + '!');
+                event.target.reset();
+                
+                // Redirect based on user type
+                if (user.type === 'child') {
+                    showPage('dashboard');
+                } else if (user.type === 'parent') {
+                    showPage('parentDashboard');
+                } else if (user.type === 'admin') {
+                    showPage('adminPanel');
+                }
+                
+                updateNavigation();
+            } else {
+                alert('Invalid email or password');
+            }
+            
+            return false;
+        }
+
+        // FIX 3: Add child account (parent only)
+        function addChildAccount(event) {
+            event.preventDefault();
+            
+            if (!currentUser || currentUser.type !== 'parent') {
+                alert('Only parents can add child accounts');
+                return false;
+            }
+            
+            const formData = new FormData(event.target);
+            const childData = Object.fromEntries(formData);
+            
+            // Validation
+            if (!childData.firstName || !childData.lastName || !childData.email || 
+                !childData.password || !childData.age) {
+                alert('Please fill all fields');
+                return false;
+            }
+            
+            if (database.users.some(u => u.email === childData.email)) {
+                alert('Email already exists');
+                return false;
+            }
+            
+            // Create child account
+            const newChild = {
+                id: database.users.length + 1,
+                firstName: childData.firstName.trim(),
+                lastName: childData.lastName.trim(),
+                email: childData.email.toLowerCase().trim(),
+                password: childData.password,
+                type: 'child',
+                age: parseInt(childData.age),
+                parentEmail: currentUser.email, // Automatically linked to parent
+                totalPoints: 0,
+                gamesPlayed: 0,
+                level: 1,
+                streak: 0
+            };
+            
+            database.users.push(newChild);
+            
+            // Add child to parent's children array
+            if (!currentUser.children) currentUser.children = [];
+            currentUser.children.push(newChild.id);
+            
+            saveToLocalStorage();
+            
+            alert('Child account created successfully! ' + newChild.firstName + ' can now login.');
+            event.target.reset();
+            showPage('parentDashboard');
+            
+            return false;
+        }
+
+        // Load children list for parent
+        function loadChildrenList() {
+            if (!currentUser || currentUser.type !== 'parent') return;
+            
+            const childrenList = document.getElementById('childrenList');
+            if (!childrenList) return;
+            
+            const children = database.users.filter(u => 
+                u.type === 'child' && u.parentEmail === currentUser.email
+            );
+            
+            if (children.length === 0) {
+                childrenList.innerHTML = '<p>No children registered yet. Click "Add New Child" to get started.</p>';
+            } else {
+                let html = '<h4>Your Children:</h4>';
+                children.forEach(child => {
+                    html += '<div style="padding: 1rem; margin: 1rem 0; background: #f8f9fa; border-radius: 10px;">';
+                    html += '<strong>' + child.firstName + ' ' + child.lastName + '</strong><br>';
+                    html += 'Age: ' + child.age + '<br>';
+                    html += 'Points: ' + (child.totalPoints || 0) + '<br>';
+                    html += 'Level: ' + (child.level || 1);
+                    html += '</div>';
+                });
+                childrenList.innerHTML = html;
+            }
+        }
+
+        // FIX 1: Quiz system with answer tracking
+        function startQuiz(topic) {
+            const quizData = {
+                math: [
+                    {q: "What is 5 + 3?", options: ["6", "7", "8", "9"], correct: 2},
+                    {q: "What is 10 - 4?", options: ["5", "6", "7", "8"], correct: 1},
+                    {q: "What is 3 x 3?", options: ["6", "9", "12", "15"], correct: 1}
+                ],
+                science: [
+                    {q: "What color is the sky?", options: ["Red", "Blue", "Green", "Yellow"], correct: 1},
+                    {q: "How many legs does a spider have?", options: ["6", "8", "10", "12"], correct: 1}
+                ]
+            };
+            
+            currentQuiz = quizData[topic] || [];
+            currentQuestionIndex = 0;
+            quizScore = 0;
+            gameState.answeredQuestions.clear(); // Reset answered questions
+            
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizArea').style.display = 'block';
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= currentQuiz.length) {
+                showQuizResults();
+                return;
+            }
+            
+            const question = currentQuiz[currentQuestionIndex];
+            document.getElementById('questionText').textContent = 'Question ' + (currentQuestionIndex + 1) + ': ' + question.q;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = function() { selectOption(index, optionDiv); };
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectOption(selectedIndex, optionElement) {
+            const questionId = 'q_' + currentQuestionIndex;
+            
+            // FIX 1: Check if already answered
+            if (gameState.answeredQuestions.has(questionId)) {
+                alert('You already answered this question! Click "Next Question" to continue.');
+                return;
+            }
+            
+            // Mark as answered
+            gameState.answeredQuestions.add(questionId);
+            
+            // Disable all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.add('disabled');
+            });
+            
+            const question = currentQuiz[currentQuestionIndex];
+            if (selectedIndex === question.correct) {
+                quizScore++;
+                optionElement.classList.add('correct');
+                
+                // Award points only once
+                if (currentUser && currentUser.type === 'child') {
+                    currentUser.totalPoints = (currentUser.totalPoints || 0) + 10;
+                    saveToLocalStorage();
+                }
+            } else {
+                optionElement.classList.add('incorrect');
+                // Show correct answer
+                document.querySelectorAll('.option')[question.correct].classList.add('correct');
+            }
+            
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((quizScore / currentQuiz.length) * 100);
+            
+            document.getElementById('quizResult').innerHTML = 
+                '<div style="text-align: center; padding: 2rem; background: white; border-radius: 15px;">' +
+                '<h3>Quiz Complete!</h3>' +
+                '<p style="font-size: 1.5rem; margin: 1rem;">Score: ' + quizScore + '/' + currentQuiz.length + ' (' + percentage + '%)</p>' +
+                '<button class="btn" onclick="restartQuiz()" style="max-width: 200px;">Try Another Quiz</button>' +
+                '</div>';
+            
+            document.getElementById('questionText').style.display = 'none';
+            document.getElementById('optionsContainer').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function restartQuiz() {
+            document.getElementById('quizStart').style.display = 'block';
+            document.getElementById('quizArea').style.display = 'none';
+            document.getElementById('questionText').style.display = 'block';
+            document.getElementById('optionsContainer').style.display = 'block';
+            document.getElementById('quizResult').innerHTML = '';
+        }
+
+        // Admin functions
+        function showAdminTab(tabName) {
+            document.querySelectorAll('.admin-content').forEach(content => content.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            const contentId = 'admin' + tabName.charAt(0).toUpperCase() + tabName.slice(1);
+            const content = document.getElementById(contentId);
+            if (content) content.style.display = 'block';
+            
+            event.target.classList.add('active');
+            
+            if (tabName === 'sessions') {
+                loadSessionsTable();
+            } else if (tabName === 'users') {
+                loadUserTable();
+            }
+        }
+
+        function loadUserTable() {
+            const tbody = document.getElementById('userTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            database.users.forEach(user => {
+                const row = tbody.insertRow();
+                row.innerHTML = 
+                    '<td>' + user.id + '</td>' +
+                    '<td>' + user.firstName + ' ' + user.lastName + '</td>' +
+                    '<td>' + user.email + '</td>' +
+                    '<td>' + user.type + '</td>' +
+                    '<td>' + (user.totalPoints || 0) + '</td>';
+            });
+        }
+
+        // FIX 2: Load login sessions table
+        function loadSessionsTable() {
+            const tbody = document.getElementById('sessionsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            if (!database.loginSessions || database.loginSessions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">No login sessions recorded</td></tr>';
+                return;
+            }
+            
+            // Show latest sessions first
+            const sessions = [...database.loginSessions].reverse();
+            sessions.forEach(session => {
+                const row = tbody.insertRow();
+                const loginTime = new Date(session.loginTime).toLocaleString();
+                
+                row.innerHTML = 
+                    '<td>' + session.userName + '</td>' +
+                    '<td>' + session.userEmail + '</td>' +
+                    '<td>' + session.deviceType + '</td>' +
+                    '<td>' + session.browser + '</td>' +
+                    '<td>' + loginTime + '</td>' +
+                    '<td>' + session.ipAddress + '</td>';
+            });
+            
+            // Update session count
+            const countElem = document.getElementById('activeSessionsCount');
+            if (countElem) countElem.textContent = sessions.length;
+        }
+
+        // Quick login
+        function quickLogin(userType) {
+            const accounts = {
+                'child': { email: 'child@demo.com', password: 'demo123' },
+                'parent': { email: 'parent@demo.com', password: 'parent123' },
+                'admin': { email: 'admin@demo.com', password: 'admin123' }
+            };
+            
+            const account = accounts[userType];
+            if (account) {
+                document.getElementById('loginEmail').value = account.email;
+                document.getElementById('loginPassword').value = account.password;
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            gameState.answeredQuestions.clear();
+            updateNavigation();
+            showPage('home');
+            alert('You have been logged out');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Initializing KidsLearn...');
+            initializeDemoData();
+            updateNavigation();
+            
+            const totalUsers = document.getElementById('totalUsersCount');
+            if (totalUsers) totalUsers.textContent = database.users.length;
+            
+            console.log('Platform ready with all fixes!');
+            console.log('FIX 1: Quiz questions can only be answered once');
+            console.log('FIX 2: Admin can monitor login sessions');
+            console.log('FIX 3: Parents have dedicated Add Child page');
+        });
+    </script>
+</body>
+</html>
